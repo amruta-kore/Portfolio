@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, BarChart3, BrainCircuit, Download, Layers, Sparkles } from 'lucide-react';
+import { ArrowRight, BarChart3, BrainCircuit, Download, Eye, Layers, Sparkles } from 'lucide-react';
 import amrutaImg from '../assets/amruta.jpg';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
+import ResumeModal from './ResumeModal';
 
 const TRACK_ICONS = {
   'data-analysis': BarChart3,
@@ -14,6 +15,7 @@ export default function PageHome({ onNavigate }) {
   const [roleIdx, setRoleIdx] = useState(0);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
   const [activeTrackId, setActiveTrackId] = useState(internshipTracks[0].id);
+  const [resumeOpen, setResumeOpen] = useState(false);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -60,6 +62,15 @@ export default function PageHome({ onNavigate }) {
             >
               <span>Explore Projects</span>
               <ArrowRight size={16} />
+            </button>
+
+            <button
+              type="button"
+              className="btn btn-soft"
+              onClick={() => setResumeOpen(true)}
+            >
+              <Eye size={16} style={{ color: 'var(--indigo)' }} />
+              <span>View Resume</span>
             </button>
 
             <a
@@ -219,6 +230,8 @@ export default function PageHome({ onNavigate }) {
           </div>
         </div>
       </section>
+
+      <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
     </div>
   );
 }
